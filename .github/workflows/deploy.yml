@@ -128,6 +128,7 @@ jobs:
             --exclude=".github" \
             --exclude="node_modules" \
             --exclude=".env" \
+            --exclude="scripts/" \
             -av --delete wp-content/themes/kd-com/ \
             ${{ secrets.PREPROD_USER }}@${{ secrets.PREPROD_HOST }}:${{ secrets.PREPROD_PATH }}/wp-content/themes/kd-com/
           echo "✅ Thème déployé en PREPROD"
@@ -138,6 +139,7 @@ jobs:
           echo "🚀 Déploiement ACF Pro PREPROD via SSH/RSYNC..."
           rsync --timeout=120 -e "ssh -o StrictHostKeyChecking=no -i ~/.ssh/id_rsa" \
             --exclude=".git" \
+            --exclude="scripts/" \
             -av --delete wp-content/plugins/advanced-custom-fields-pro/ \
             ${{ secrets.PREPROD_USER }}@${{ secrets.PREPROD_HOST }}:${{ secrets.PREPROD_PATH }}/wp-content/plugins/advanced-custom-fields-pro/
           echo "✅ ACF Pro déployé en PREPROD"
@@ -154,6 +156,7 @@ jobs:
             --exclude=".github" \
             --exclude="node_modules" \
             --exclude=".env" \
+            --exclude="scripts/" \
             -av --delete wp-content/themes/kd-com/ \
             ${{ secrets.PROD_USER }}@${{ secrets.PROD_HOST }}:${{ secrets.PROD_PATH }}/wp-content/themes/kd-com/
           echo "✅ Thème déployé en PROD"
@@ -164,6 +167,7 @@ jobs:
           echo "🚀 Déploiement ACF Pro PROD via SSH/RSYNC (o2switch)..."
           rsync --timeout=120 -e "ssh -o StrictHostKeyChecking=no -i ~/.ssh/id_rsa" \
             --exclude=".git" \
+            --exclude="scripts/" \
             -av --delete wp-content/plugins/advanced-custom-fields-pro/ \
             ${{ secrets.PROD_USER }}@${{ secrets.PROD_HOST }}:${{ secrets.PROD_PATH }}/wp-content/plugins/advanced-custom-fields-pro/
           echo "✅ ACF Pro déployé en PROD"
@@ -185,6 +189,7 @@ jobs:
             --exclude=".github" \
             --exclude="node_modules" \
             --exclude=".env" \
+            --exclude="scripts/" \
             -av --delete wp-content/themes/kd-com/ \
             ${{ secrets.PROD_USER }}@${{ secrets.PROD_HOST }}:${{ secrets.PROD_PATH }}/wp-content/themes/kd-com/
           echo "✅ Thème déployé en PROD"
@@ -195,6 +200,7 @@ jobs:
           echo "🚀 Déploiement ACF Pro PROD via SSH/RSYNC..."
           rsync --timeout=120 -e "ssh -o StrictHostKeyChecking=no -i ~/.ssh/id_rsa" \
             --exclude=".git" \
+            --exclude="scripts/" \
             -av --delete wp-content/plugins/advanced-custom-fields-pro/ \
             ${{ secrets.PROD_USER }}@${{ secrets.PROD_HOST }}:${{ secrets.PROD_PATH }}/wp-content/plugins/advanced-custom-fields-pro/
           echo "✅ ACF Pro déployé en PROD"
@@ -214,6 +220,7 @@ jobs:
             **/node_modules/**
             **/.env
             **/.github/**
+            **/scripts/**
           dangerous-clean-slate: false
 
       - name: Deploy ACF Pro to PROD via FTP (fallback)
@@ -228,6 +235,7 @@ jobs:
           exclude: |
             **/.git*
             **/.git*/**
+            **/scripts/**
           dangerous-clean-slate: false
 
       # ============================================

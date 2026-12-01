@@ -1,0 +1,28 @@
+name: Scan secrets (Gitleaks)
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  gitleaks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout (historique complet)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # Scan de tout l'historique git à la recherche de secrets.
+      # Échoue (exit 1) si un secret est détecté.
+      # Config dans .github/gitleaks.toml (la racine .gitleaks.toml est gitignorée).
+      - name: Gitleaks scan
+        uses: gitleaks/gitleaks-action@v2
+        with:
+          config-path: .github/gitleaks.toml
+          redact: true
+          verbose: true

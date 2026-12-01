@@ -1,0 +1,14 @@
+title = "Gitleaks config"
+
+# Étend la config par défaut de gitleaks (règles built-in)
+[extend]
+useDefault = true
+
+# Faux positifs connus : code de plugins/thèmes tiers WordPress commités
+# dans l'historique et qui ne contiennent pas de vrais secrets.
+[allowlist]
+  description = "Faux positifs connus (plugins/thèmes tiers WP)"
+  paths = [
+    '''wp-content/plugins/akismet/''',
+    '''wp-content/themes/twentytwentyfive/''',
+  ]
