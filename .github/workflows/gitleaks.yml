@@ -20,9 +20,9 @@ jobs:
       # Scan de tout l'historique git à la recherche de secrets.
       # Échoue (exit 1) si un secret est détecté.
       # Config dans .github/gitleaks.toml (la racine .gitleaks.toml est gitignorée).
-      - name: Gitleaks scan
-        uses: gitleaks/gitleaks-action@v2
-        with:
-          config-path: .github/gitleaks.toml
-          redact: true
-          verbose: true
+      # Utilise le CLI gitleaks (MIT, gratuit) directement — pas besoin de licence
+      # contrairement à gitleaks/gitleaks-action@v2 qui exige GITLEAKS_LICENSE.
+      - name: Gitleaks scan (CLI open source)
+        run: |
+          curl -sSfL https://github.com/gitleaks/gitleaks/releases/download/v8.24.3/gitleaks_8.24.3_linux_x64.tar.gz | tar -xz -C /tmp
+          /tmp/gitleaks git --config .github/gitleaks.toml --redact --verbose --exit-code 1 .
