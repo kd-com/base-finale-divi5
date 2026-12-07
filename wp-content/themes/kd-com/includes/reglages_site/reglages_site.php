@@ -78,6 +78,7 @@ require_once __DIR__ . '/pages/reglages_couleurs.php';
 require_once __DIR__ . '/pages/reglages_blocks_acf.php';
 require_once __DIR__ . '/pages/reglages_avis_google.php';
 require_once __DIR__ . '/pages/reglages_tarteaucitron.php';
+require_once __DIR__ . '/pages/reglages_confidentialite.php';
 require_once __DIR__ . '/tarteaucitron/tarteaucitron-admin.php';
 
 // Menu principal et sous-menus personnalisés pour les réglages du site
@@ -139,6 +140,15 @@ add_action('admin_menu', function() {
         'manage_options',
         'reglages_tarteaucitron',
         'kd_reglages_tarteaucitron_page'
+    );
+    // Ajout de la sous-page Politique de confidentialité
+    add_submenu_page(
+        'reglages-site-main',
+        'Politique de confidentialité',
+        'Confidentialité',
+        'manage_options',
+        'reglages-site-confidentialite',
+        'afficher_reglages_confidentialite'
     );
 });
 

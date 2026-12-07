@@ -1,0 +1,71 @@
+@use '../theme-colors' as *;
+
+// Formulaire RGPD — hérite des styles Forminator + ajustements spécifiques
+#kdcom-privacy-form-wrapper {
+    background: $couleur-blanche;
+    border: 1px solid $couleur-titrage;
+    padding: 24px;
+    margin: 24px 0;
+
+    h4 {
+        color: $couleur-titrage;
+        margin-top: 0;
+    }
+
+    p {
+        color: $couleur-texte;
+    }
+
+    fieldset {
+        border: 1px solid $couleur-titrage;
+        padding: 12px 16px;
+        margin: 16px 0;
+
+        legend {
+            color: $couleur-titrage;
+            font-weight: 600;
+            padding: 0 8px;
+        }
+
+        label {
+            color: $couleur-texte;
+        }
+    }
+
+    // Bouton hérite de .forminator-button, on ajuste juste la couleur de fond
+    .forminator-button {
+        background-color: $couleur-fond !important;
+        color: $couleur-blanche !important;
+        padding: 10px 24px;
+
+        &:hover {
+            background-color: $couleur-lien !important;
+            color: $couleur-blanche !important;
+        }
+
+        &:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+    }
+
+    // Messages de retour (succès / erreur) — gérés en JS
+    #kdcom-privacy-message {
+        margin-top: 12px;
+        padding: 10px 14px;
+        border-radius: 4px;
+        font-size: 14px;
+
+        &.kdcom-success {
+            background: lighten($couleur-fond, 35%);
+            color: darken($couleur-fond, 20%);
+            border: 1px solid $couleur-fond;
+        }
+
+        &.kdcom-error {
+            background: lighten($couleur-lien, 40%);
+            color: darken($couleur-lien, 10%);
+            border: 1px solid $couleur-lien;
+        }
+    }
+}

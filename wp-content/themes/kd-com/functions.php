@@ -572,6 +572,11 @@ function kd_is_tarteaucitron_enabled() {
 require_once get_stylesheet_directory() . '/includes/reglages_site/reglages_site.php';
 require_once get_stylesheet_directory() . '/includes/reglages_site/tarteaucitron/tarteaucitron-filters.php';
 
+// Générateur automatique de la politique de confidentialité
+require_once get_stylesheet_directory() . '/includes/legal/kdcom-privacy-generator.php';
+// Formulaire RGPD sécurisé (demande export/suppression données)
+require_once get_stylesheet_directory() . '/includes/legal/kdcom-privacy-form.php';
+
 // Ajout d'une option pour activer/désactiver AOS
 add_action('admin_init', function() {
   add_settings_section('kd_com_aos_section', 'Réglages AOS', null, 'general');
