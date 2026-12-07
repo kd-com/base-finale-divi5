@@ -64,13 +64,19 @@ TEMPLATE_REPO=$(jq -r '.template_repo' "$CONFIG_FILE")
 TEMPLATE_BRANCH=$(jq -r '.template_branch' "$CONFIG_FILE")
 SYNC_FOLDERS=$(jq -r '.sync_folders[]' "$CONFIG_FILE")
 
-# Priorité : variable d'environnement (spécifique à la machine)
-# Fallback  : valeur stockée dans le JSON (rétrocompatibilité)
+# Priorité : 1. KD_PROJECTS_DIR (env) → 2. détection auto → 3. projects_dir du JSON → 4. prompt
 if [ -n "$KD_PROJECTS_DIR" ]; then
     PROJECTS_DIR="${KD_PROJECTS_DIR/#\~/$HOME}"
     echo -e "${CYAN}ℹ️  Dossier projets (via \$KD_PROJECTS_DIR) : $PROJECTS_DIR${NC}"
 else
-    PROJECTS_DIR=$(jq -r '.projects_dir // empty' "$CONFIG_FILE")
+    # Détection auto : ce script est dans <projects_dir>/<projet>/scripts/
+    AUTO_PROJECTS_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+    if [ -d "$AUTO_PROJECTS_DIR" ] && [ -n "$(ls -A "$AUTO_PROJECTS_DIR" 2>/dev/null)" ]; then
+        PROJECTS_DIR="$AUTO_PROJECTS_DIR"
+        echo -e "${CYAN}ℹ️  Dossier projets (détection auto) : $PROJECTS_DIR${NC}"
+    else
+        PROJECTS_DIR=$(jq -r '.projects_dir // empty' "$CONFIG_FILE")
+    fi
 fi
 
 if [ "$TEMPLATE_REPO" = "null" ] || [ -z "$TEMPLATE_REPO" ]; then
