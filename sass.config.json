@@ -1,0 +1,17 @@
+{
+  "files": [
+    {
+      "input": "wp-content/themes/kd-com/sass/style.scss",
+      "output": "wp-content/themes/kd-com/style.css"
+    },
+    {
+      "input": "wp-content/themes/kd-com/sass/blocks/blocks.scss",
+      "output": "wp-content/themes/kd-com/css/blocks.css"
+    },
+    {
+      "input": "wp-content/themes/kd-com/sass/modules/newsletter.scss",
+      "output": "wp-content/themes/kd-com/newsletter/style.css",
+      "options": ["--no-source-map"]
+    }
+  ]
+}
